@@ -1,5 +1,10 @@
 # 🛡️ CamGuard Lab
 
+![Python](https://img.shields.io/badge/Python-3.9%2B-blue) ![License](https://img.shields.io/badge/License-MIT-green) ![Tests](https://img.shields.io/badge/Tests-4%20passing-brightgreen) ![Live Demo](https://img.shields.io/badge/Live%20Demo-Try%20Now-red)
+
+🎮 **Live demo (no download):** https://malik-ahsan-riaz.github.io/camguard/
+
+
 **Detect camera-permission phishing pages, block them, and teach people to
 spot them — without harming anyone.**
 

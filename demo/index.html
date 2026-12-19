@@ -1,0 +1,24 @@
+<!doctype html><html lang="ur"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CamGuard Lab — Awareness Demo</title>
+<style>body{font-family:system-ui;background:#0b1220;color:#e8eefc;margin:0;padding:24px}
+.card{max-width:640px;margin:auto;background:#131c30;border-radius:16px;padding:24px}
+.fake{background:#fff;color:#111;border-radius:12px;padding:18px;text-align:center}
+.flag{background:#ffe3e3;border-left:4px solid #e5484d;padding:10px 14px;border-radius:8px;margin:10px 0;color:#7a1015}
+button{background:#2f6fed;color:#fff;border:0;padding:12px 20px;border-radius:10px;font-size:16px;cursor:pointer}
+small{opacity:.75}</style></head><body><div class="card">
+<h1>🛡️ CamGuard Lab</h1>
+<p>Neeche ek <b>nakli</b> camphishing page ka mockup hai. Ye demo tumhara camera
+<b>kabhi on nahi karta</b> — sirf red flags pehchanna sikhata hai.</p>
+<div class="fake"><small>🔓 bit.ly/free-gift-live</small>
+<h2>🎁 You won a FREE iPhone!</h2><p>Join live video to claim your gift.
+Bas <b>Allow</b> dabao aur camera on karo!</p>
+<button onclick="reveal()">Allow (demo — kuch nahi hoga)</button></div>
+<div id="flags" hidden>
+<div class="flag">🚩 Shortened link (bit.ly) — asal website chhupi hai</div>
+<div class="flag">🚩 Lalach: "FREE iPhone" — jo sach hone se zyada acha lage, wo jhoot hota hai</div>
+<div class="flag">🚩 Ajnabi site camera mang rahi hai — gift ke liye camera kyun?</div>
+<p><b>Rule yaad rakho:</b> ajnabi link par camera/mic/location ka Allow kabhi mat dabao.
+Pehle domain parho, phir socho.</p></div>
+<script>function reveal(){document.getElementById('flags').hidden=false}</script>
+</div></body></html>

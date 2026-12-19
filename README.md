@@ -2,7 +2,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.9%2B-blue) ![License](https://img.shields.io/badge/License-MIT-green) ![Tests](https://img.shields.io/badge/Tests-4%20passing-brightgreen) ![Live Demo](https://img.shields.io/badge/Live%20Demo-Try%20Now-red)
 
-🎮 **Live demo (no download):** https://malik-ahsan-riaz.github.io/camguard/
+🎮 **Live demo (no download):** https://malikahsanriaz.github.io/camguard/
 
 
 **Detect camera-permission phishing pages, block them, and teach people to
@@ -41,7 +41,7 @@ python camguard.py "http://bit.ly/free" "Win iPhone click allow camera"
 ### Windows
 1. Install Python from [python.org](https://www.python.org/downloads/) and tick **"Add Python to PATH"**.
 2. On this repo page, click the green **Code** button → **Download ZIP**, then extract it.
-   (Or with Git installed: `git clone https://github.com/Malik-Ahsan-Riaz/camguard.git`)
+   (Or with Git installed: `git clone https://github.com/MalikAhsanRiaz/camguard.git`)
 3. Open the extracted folder, click the address bar, type `cmd`, press Enter.
 4. Run:
    ```powershell
@@ -51,7 +51,7 @@ python camguard.py "http://bit.ly/free" "Win iPhone click allow camera"
 
 ### Kali / Linux
 ```bash
-git clone https://github.com/Malik-Ahsan-Riaz/camguard.git
+git clone https://github.com/MalikAhsanRiaz/camguard.git
 cd camguard
 python3 camguard.py
 python3 -m unittest discover tests
@@ -69,5 +69,5 @@ Lab/awareness project only. Never use phishing techniques against real people.
 
 ## License
 
-MIT — built by [Malik Ahsan Riaz](https://github.com/Malik-Ahsan-Riaz) ·
-[Portfolio](https://malik-ahsan-riaz.github.io)
+MIT — built by [Malik Ahsan Riaz](https://github.com/MalikAhsanRiaz) ·
+[Portfolio](https://malikahsanriaz.github.io)

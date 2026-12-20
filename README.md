@@ -20,6 +20,12 @@ this attack from the **defensive** side:
    highlights every red flag, and ends with a 3-question quiz. The demo
    **never turns on a camera** and sends nothing anywhere.
 
+## Screenshots
+
+![CamGuard checking links in terminal](docs/terminal.png)
+
+Asal YouTube link ko 0/100 ALLOW mila, aur fake bit.ly walay lure ko 100/100 BLOCK.
+
 ## Results
 
 | Link | Score | Verdict |
@@ -36,26 +42,51 @@ python camguard.py "http://bit.ly/free" "Win iPhone click allow camera"
 
 ## Installation
 
-**Requirements:** Python 3.9+ only. No dependencies.
+Sirf Python 3.9 ya us se naya chahiye, koi extra library nahi lagti.
+Bina download kiye live demo bhi hai: https://malikahsanriaz.github.io/camguard/
 
 ### Windows
-1. Install Python from [python.org](https://www.python.org/downloads/) and tick **"Add Python to PATH"**.
-2. On this repo page, click the green **Code** button → **Download ZIP**, then extract it.
-   (Or with Git installed: `git clone https://github.com/MalikAhsanRiaz/camguard.git`)
-3. Open the extracted folder, click the address bar, type `cmd`, press Enter.
-4. Run:
-   ```powershell
-   python camguard.py
+
+1. [python.org](https://www.python.org/downloads/) se Python install karo
+   aur setup mein **"Add Python to PATH"** par tick lagao.
+2. Is page par green **Code** button, phir **Download ZIP**. ZIP extract kar lo.
+3. Extract kiye hue folder mein jao, address bar par click karke `cmd`
+   likho aur Enter dabao.
+4. Check karo: `python --version`
+5. Koi link check karo:
+
+   ```bat
+   python camguard.py "https://youtube.com/watch?v=abc"
    ```
-   Or double-click `demo/index.html` for the awareness demo.
+
+   Awareness demo ke liye `demo/index.html` double-click karke khol lo.
+   Demo camera kabhi on nahi karta.
 
 ### Kali / Linux
+
 ```bash
 git clone https://github.com/MalikAhsanRiaz/camguard.git
 cd camguard
-python3 camguard.py
+python3 --version
+python3 camguard.py "https://youtube.com/watch?v=abc"
 python3 -m unittest discover tests
 ```
+
+### Usage examples
+
+```bash
+# saaf link check karo
+python3 camguard.py "https://youtube.com/watch?v=abc"
+
+# mashkook link, saath mein page par likha text bhi do
+python3 camguard.py "http://bit.ly/free" "Win iPhone click allow camera"
+
+# brand ki nakal wala link
+python3 camguard.py "https://youtube-free-gift.example.xyz"
+```
+
+Score 0-100 ata hai: kam score matlab ALLOW, zyada matlab BLOCK.
+Saath mein wajah bhi likhi ati hai ke link mashkook kyun laga.
 
 ## The real lesson
 

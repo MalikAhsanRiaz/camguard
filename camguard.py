@@ -12,6 +12,10 @@ SHORTENERS = {"bit.ly", "tinyurl.com", "t.co", "rb.gy", "cutt.ly"}
 TRUSTED = {"youtube.com", "google.com", "instagram.com", "facebook.com",
            "zoom.us", "meet.google.com", "microsoft.com"}
 
+def _is_trusted(host: str) -> bool:
+    return host in TRUSTED or host.endswith(tuple("." + t for t in TRUSTED))
+
+
 def score_url(url: str, page_text: str = "") -> dict:
     findings, score = [], 0
     p = urlparse(url if "://" in url else "https://" + url)
@@ -23,15 +27,15 @@ def score_url(url: str, page_text: str = "") -> dict:
         score += 25; findings.append("Shortened link hai - asal website chhupi hui hai")
     if re.fullmatch(r"(\d{1,3}\.){3}\d{1,3}", host or ""):
         score += 30; findings.append("Domain ki jagah IP address hai")
-    if host.count(".") >= 3 and host not in TRUSTED:
+    if host.count(".") >= 3 and not _is_trusted(host):
         score += 15; findings.append("Bohat zyada subdomains - trusted naam ki nakal lagti hai")
-    if any(b in host for b in ["youtube", "instagram", "facebook", "whatsapp", "zoom"]) and host not in TRUSTED and not host.endswith(tuple("."+t for t in TRUSTED)):
+    if any(b in host for b in ["youtube", "instagram", "facebook", "whatsapp", "zoom"]) and not _is_trusted(host):
         score += 35; findings.append("Mashhoor brand ka naam hai lekin domain asal nahi")
     hits = [w for w in LURE_WORDS if w in text]
     if hits:
         score += min(40, 15 * len(hits))
         findings.append("Lalach / camera-Allow wali language: " + ", ".join(hits))
-    if "camera" in text and not any(t in host for t in TRUSTED):
+    if "camera" in text and not _is_trusted(host):
         score += 20; findings.append("Ghair-mashhoor site camera mang rahi hai")
     score = min(100, score)
     verdict = "BLOCK" if score >= 60 else "REVIEW" if score >= 30 else "ALLOW"

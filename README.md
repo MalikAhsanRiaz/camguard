@@ -1,6 +1,6 @@
 # 🛡️ CamGuard Lab
 
-![Python](https://img.shields.io/badge/Python-3.9%2B-blue) ![License](https://img.shields.io/badge/License-MIT-green) ![Tests](https://img.shields.io/badge/Tests-4%20passing-brightgreen) ![Live Demo](https://img.shields.io/badge/Live%20Demo-Try%20Now-red)
+![Python](https://img.shields.io/badge/Python-3.9%2B-blue) ![License](https://img.shields.io/badge/License-MIT-green) ![Tests](https://img.shields.io/badge/Tests-6%20passing-brightgreen) ![Live Demo](https://img.shields.io/badge/Live%20Demo-Try%20Now-red)
 
 🎮 **Live demo (no download):** https://malikahsanriaz.github.io/camguard/
 
@@ -16,8 +16,8 @@ this attack from the **defensive** side:
    shortened links, plain HTTP, IP-address domains, brand impersonation,
    and "click Allow" lure language. Verdict: `ALLOW / REVIEW / BLOCK`
    with a 0–100 risk score.
-2. **Awareness demo** (`demo/index.html`) — shows a mock phishing page,
-   highlights every red flag, and ends with a 3-question quiz. The demo
+2. **Awareness demo** (`demo/index.html`) — shows a mock phishing page;
+   "Allow" dabao to teen red flags samne aa jatay hain. The demo
    **never turns on a camera** and sends nothing anywhere.
 
 ## Screenshots
@@ -28,16 +28,21 @@ Asal YouTube link ko 0/100 ALLOW mila, aur fake bit.ly walay lure ko 100/100 BLO
 
 ## Results
 
-| Link | Score | Verdict |
+| Link (+ page text, agar diya ho) | Score | Verdict |
 |---|---|---|
 | `https://youtube.com/watch?v=abc` | 0/100 | ✅ ALLOW |
-| `http://bit.ly/free` ("Win iPhone! Click Allow…") | 100/100 | 🔴 BLOCK |
-| `https://youtube-free-gift.example.xyz` | 95/100 | 🔴 BLOCK |
+| `http://bit.ly/free` + "Win iPhone click allow camera" | 100/100 | 🔴 BLOCK |
+| `https://youtube-free-gift.example.xyz` (sirf link, text nahi) | 35/100 | 🟠 REVIEW |
+| Wahi link + "free followers - verify age, camera permission" | 95/100 | 🔴 BLOCK |
+
+Sirf link dene se score kam aa sakta hai, kyunke lalach wali language page
+ke text mein hoti hai. Page par jo likha nazar aye, wo bhi saath do.
 
 ## Check any link yourself
 
 ```bash
-python camguard.py "http://bit.ly/free" "Win iPhone click allow camera"
+python3 camguard.py "http://bit.ly/free" "Win iPhone click allow camera"
+# Windows par python3 ki jagah python likho
 ```
 
 ## Installation

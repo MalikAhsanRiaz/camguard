@@ -29,5 +29,24 @@ class TestCamGuard(unittest.TestCase):
         self.assertGreaterEqual(r["score"], 55)
 
 
+    def test_fake_trusted_suffix_flagged(self):
+        # youtube.com.evil.com asal YouTube nahi hai
+        r = score_url("https://youtube.com.evil.example.xyz", "allow camera")
+        self.assertGreaterEqual(r["score"], 60)
+        self.assertEqual(r["verdict"], "BLOCK")
+
+    def test_readme_scores_exact(self):
+        self.assertEqual(score_url("https://youtube.com/watch?v=abc")["score"], 0)
+        self.assertEqual(
+            score_url("http://bit.ly/free",
+                      "Win iPhone click allow camera")["score"], 100)
+        self.assertEqual(
+            score_url("https://youtube-free-gift.example.xyz")["score"], 35)
+        self.assertEqual(
+            score_url("https://youtube-free-gift.example.xyz",
+                      "free followers - verify age, camera permission")["score"],
+            95)
+
+
 if __name__ == "__main__":
     unittest.main()
